@@ -132,13 +132,13 @@
   const CLASSES = {
     brilliant:  { label: 'Brilliant',  sym: '!!', color: '#1baca6' },
     great:      { label: 'Great move', sym: '!',  color: '#5c8bb0' },
-    best:       { label: 'Best',       sym: 'â˜…',  color: '#81b64c' },
-    excellent:  { label: 'Excellent',  sym: 'âœ“',  color: '#96bc4b' },
-    good:       { label: 'Good',       sym: 'âœ“',  color: '#95b776' }, // Thumbs up substitute
-    book:       { label: 'Book',       sym: 'ðŸ“–', color: '#a28b5e' },
+    best:       { label: 'Best',       sym: '★',  color: '#81b64c' },
+    excellent:  { label: 'Excellent',  sym: '✓',  color: '#96bc4b' },
+    good:       { label: 'Good',       sym: '✓',  color: '#95b776' }, // Thumbs up substitute
+    book:       { label: 'Book',       sym: '📖', color: '#a28b5e' },
     inaccuracy: { label: 'Inaccuracy', sym: '?!', color: '#f7c631' },
     mistake:    { label: 'Mistake',    sym: '?',  color: '#ffaa00' },
-    miss:       { label: 'Miss',       sym: 'âˆ…',  color: '#ff7769' }, // Red X substitute
+    miss:       { label: 'Miss',       sym: '∅',  color: '#ff7769' }, // Red X substitute
     blunder:    { label: 'Blunder',    sym: '??', color: '#ca3431' },
   };
 
@@ -3608,7 +3608,7 @@
     launchBtn.id = 'ccc-launch';
     launchBtn.title = 'Chess Cheat Central';
     launchBtn.setAttribute('aria-label', 'Open Chess Cheat Central');
-    launchBtn.textContent = 'â™ž';
+    launchBtn.textContent = '♞';
     launchBtn.hidden = true;
     launchBtn.addEventListener('click', () => { userHidden = false; setup(); });
     document.documentElement.appendChild(launchBtn);
@@ -3620,7 +3620,7 @@
     moveBtn.id = 'ccc-movebtn';
     moveBtn.title = 'Hotkey move';
     moveBtn.setAttribute('aria-label', 'Hotkey move (play best move)');
-    moveBtn.textContent = 'â™Ÿ';
+    moveBtn.textContent = '♟';
     moveBtn.hidden = S.hotkeyBtn === false;
     moveBtn.addEventListener('click', () => hotkeyPlay('best'));
     document.documentElement.appendChild(moveBtn);
