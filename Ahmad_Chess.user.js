@@ -132,13 +132,13 @@
   const CLASSES = {
     brilliant:  { label: 'Brilliant',  sym: '!!', color: '#1baca6' },
     great:      { label: 'Great move', sym: '!',  color: '#5c8bb0' },
-    best:       { label: 'Best',       sym: '★',  color: '#81b64c' },
-    excellent:  { label: 'Excellent',  sym: '✓',  color: '#96bc4b' },
-    good:       { label: 'Good',       sym: '✓',  color: '#95b776' }, // Thumbs up substitute
-    book:       { label: 'Book',       sym: '📖', color: '#a28b5e' },
+    best:       { label: 'Best',       sym: 'â˜…',  color: '#81b64c' },
+    excellent:  { label: 'Excellent',  sym: 'âœ“',  color: '#96bc4b' },
+    good:       { label: 'Good',       sym: 'âœ“',  color: '#95b776' }, // Thumbs up substitute
+    book:       { label: 'Book',       sym: 'ðŸ“–', color: '#a28b5e' },
     inaccuracy: { label: 'Inaccuracy', sym: '?!', color: '#f7c631' },
     mistake:    { label: 'Mistake',    sym: '?',  color: '#ffaa00' },
-    miss:       { label: 'Miss',       sym: '∅',  color: '#ff7769' }, // Red X substitute
+    miss:       { label: 'Miss',       sym: 'âˆ…',  color: '#ff7769' }, // Red X substitute
     blunder:    { label: 'Blunder',    sym: '??', color: '#ca3431' },
   };
 
@@ -3608,7 +3608,7 @@
     launchBtn.id = 'ccc-launch';
     launchBtn.title = 'Chess Cheat Central';
     launchBtn.setAttribute('aria-label', 'Open Chess Cheat Central');
-    launchBtn.textContent = '♞';
+    launchBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ccc-piece-icon"><path d="M19.5 5.5c-1.2-1.2-3.3-1.2-4.6 0l-1.1 1.1-2.1-2.1-2.1 2.1 2.1 2.1-2.2 2.2c-1.6 1.6-2.5 3.7-2.5 5.9v1.1H5v2h14v-2h-1.7c.1-1.4.8-2.7 1.8-3.7l1.1-1.1c1.7-1.7 1.7-4.5 0-6.2l-.7-.7Zm-2.2 2.1.7.7c.9.9.9 2.3 0 3.2l-1.1 1.1c-1.3 1.3-2.1 3-2.2 4.8H9.1c.2-1.3.8-2.5 1.8-3.5l6.4-6.3Z" fill="currentColor"/></svg>';
     launchBtn.hidden = true;
     launchBtn.addEventListener('click', () => { userHidden = false; setup(); });
     document.documentElement.appendChild(launchBtn);
@@ -3620,7 +3620,7 @@
     moveBtn.id = 'ccc-movebtn';
     moveBtn.title = 'Hotkey move';
     moveBtn.setAttribute('aria-label', 'Hotkey move (play best move)');
-    moveBtn.textContent = '♟';
+    moveBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ccc-piece-icon"><path d="M12 3.2a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4ZM9.5 10.5c-.1 1.5-.7 2.8-1.8 3.9-.8.8-1.2 1.8-1.2 2.9V19h11v-1.7c0-1.1-.4-2.1-1.2-2.9-1.1-1.1-1.7-2.4-1.8-3.9h-5ZM4.5 20.5h15v-1.2h-15v1.2Z" fill="currentColor"/></svg>';
     moveBtn.hidden = S.hotkeyBtn === false;
     moveBtn.addEventListener('click', () => hotkeyPlay('best'));
     document.documentElement.appendChild(moveBtn);
@@ -4366,6 +4366,7 @@
   touch-action: manipulation;
   cursor: pointer;
 }
+#ccc-launch .ccc-piece-icon { display:block; width:25px; height:25px; margin:auto; }
 #ccc-launch[hidden] { display: none; }
 
 /* one-tap best move, for phones without a keyboard */
@@ -4387,6 +4388,7 @@
   cursor: pointer;
   transition: transform .12s ease, background .12s ease;
 }
+#ccc-movebtn .ccc-piece-icon { display:block; width:24px; height:24px; margin:auto; }
 #ccc-movebtn[hidden] { display: none; }
 #ccc-movebtn:active { transform: scale(.92); }
 #ccc-movebtn.wait { animation: ccc-pulse .7s infinite; }
